@@ -13,6 +13,8 @@ export default async function handler(req, res) {
     vehicle: clean(b.vehicle, 40),
     amount: clean(b.amount, 40),
     lease: clean(b.lease, 40),
+    kind: clean(b.kind, 20) || 'investor',
+    message: clean(b.message, 2000),
     at: new Date().toISOString(),
   };
   if (!lead.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) {
