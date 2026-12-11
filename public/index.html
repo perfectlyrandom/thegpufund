@@ -55,6 +55,8 @@ label.l,.l{display:block;font-size:14px;margin-bottom:8px}
 .pill[aria-pressed="true"]{background:#C6F35E;border-color:#C6F35E;color:#0E1011}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you invest in GPUs?","acceptedAnswer":{"@type":"Answer","text":"Buy chip or cloud stocks, buy data center REITs, lend against GPUs, or own the hardware. This fund owns the hardware, and you own a share of the fund."}},{"@type":"Question","name":"Is The GPU Fund an ETF?","acceptedAnswer":{"@type":"Answer","text":"No. It is a private fund. It is not listed and does not trade."}},{"@type":"Question","name":"Who can invest?","acceptedAnswer":{"@type":"Answer","text":"Accredited investors."}},{"@type":"Question","name":"Which GPUs does the fund buy?","acceptedAnswer":{"@type":"Answer","text":"Current-generation data center GPU systems. We buy what customers will sign leases for, and name the hardware in the offering documents."}},{"@type":"Question","name":"What return should I expect?","acceptedAnswer":{"@type":"Answer","text":"It depends on lease rates, utilization and what the hardware sells for. Register interest and we will walk you through our numbers."}},{"@type":"Question","name":"What happens after I register?","acceptedAnswer":{"@type":"Answer","text":"One of us contacts you, confirms you are eligible, and sends the documents when the fund opens. Nothing is binding until you sign."}},{"@type":"Question","name":"Can I sell my position?","acceptedAnswer":{"@type":"Answer","text":"Not at launch. Plan to hold for the life of the hardware."}}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -222,7 +224,7 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
 var d={name:f.elements.name.value,email:f.elements.email.value,company:f.elements.company.value,vehicle:'Private fund'};
 document.querySelectorAll('[data-group]').forEach(function(g){var p=g.querySelector('[aria-pressed="true"]');d[g.dataset.group]=p?p.dataset.value:''});
 var btn=f.querySelector('button[type=submit]');btn.disabled=true;
-fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;f.hidden=true;ok.hidden=false;ok.focus()}).catch(function(){err.hidden=false;btn.disabled=false});});
+fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;f.hidden=true;ok.hidden=false;ok.focus();window.va('event',{name:'Register interest'})}).catch(function(){err.hidden=false;btn.disabled=false});});
 })();
 </script>
 </body>
